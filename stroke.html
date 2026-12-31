@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stroke Risk Prediction – G10</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="hero">
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav>
+
+        <div class="brand">
+
+            <img
+                src="Images/bk-logo.png"
+                alt="HCMUT Logo"
+            >
+
+            <div class="brand-text">
+
+                <strong>
+                    Ho Chi Minh City University of Technology – VNU-HCM
+                </strong>
+
+                <span>
+                    Faculty of Computer Science and Engineering
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="index.html#projects">Projects</a>
+            </li>
+
+            <li>
+                <a
+                    href="https://github.com/thuletb/programming-for-data-analysis"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <div class="hero-content project-page">
+
+
+        <!-- ========== LEFT SIDE ========== -->
+
+        <div class="hero-text">
+
+            <p class="tag">
+                PROJECT 01 · TABULAR
+            </p>
+
+            <h1>
+                Stroke Risk <br>
+                Prediction
+            </h1>
+
+            <div class="student-details">
+
+                <p>
+                    <strong>Group:</strong> G10
+                </p>
+
+                <p>
+                    <strong>Student:</strong>
+                    LE THI BAO THU - 2680021
+                </p>
+
+            </div>
+
+
+            <!-- ===== NOTEBOOK, REPORT, VIDEO ===== -->
+
+            <ul class="resources">
+
+                <li>
+                    <a href="https://github.com/thuletb/programming-for-data-analysis/blob/main/stroke.ipynb">Notebook on GitHub</a>
+                </li>
+
+                <li>
+                    <a href="https://colab.research.google.com/github/thuletb/programming-for-data-analysis/blob/main/stroke.ipynb">Open in Google Colab</a>
+                </li>
+
+                <!-- When the report is ready, replace the next line with:
+                     <li><a href="stroke-report.pdf">PDF report</a></li> -->
+                <li>PDF report (coming soon)</li>
+
+                <!-- When the video is ready, replace the next line with:
+                     <li><a href="YOUTUBE-LINK">Video presentation</a></li> -->
+                <li>Video presentation (coming soon)</li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- ========== RIGHT SIDE ========== -->
+
+        <div class="project-info">
+
+            <h2>Problem</h2>
+
+            <p>
+                Predict whether a person has had a stroke from age,
+                medical conditions and lifestyle. Missing a stroke case
+                is worse than a false alarm, so the project puts recall first.
+            </p>
+
+
+            <h2>Dataset</h2>
+
+            <p>
+                <a href="https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset">Stroke Prediction Dataset (Kaggle)</a>:
+                5,110 people and 12 columns, both numerical and categorical.
+                Only 4.87% had a stroke, and BMI is missing for 201 people.
+            </p>
+
+
+            <h2>Method</h2>
+
+            <ul>
+                <li>Exploratory analysis of missing values, outliers and the effect of age.</li>
+                <li>Train, validation and test split of 60/20/20. Median imputation, scaling and one-hot encoding are learned from the training set only.</li>
+                <li>Six models compared: Logistic Regression, KNN, Naive Bayes, SVM, Decision Tree and Random Forest.</li>
+                <li>Final model: Logistic Regression with balanced class weights, using age, glucose level, hypertension and heart disease.</li>
+            </ul>
+
+
+            <h2>Test results</h2>
+
+            <table>
+                <tr><th>Model</th><th>Cases found</th><th>Recall</th><th>Precision</th><th>PR-AUC</th></tr>
+                <tr><td>Without class weights</td><td>2/50</td><td>0.04</td><td>1.000</td><td>0.258</td></tr>
+                <tr><td>Age only</td><td>42/50</td><td>0.84</td><td>0.131</td><td>0.209</td></tr>
+                <tr><td><strong>Final model</strong></td><td>40/50</td><td>0.80</td><td>0.123</td><td>0.261</td></tr>
+            </table>
+
+            <p>
+                Class weights raise the cases found from 2 to 40 out of 50,
+                but also cause 286 false alarms. Age is the strongest factor:
+                at the chosen threshold, the final model does not find more
+                cases than age alone.
+            </p>
+
+            <p>
+                This model is for learning only, not for medical diagnosis.
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+</body>
+
+</html>
