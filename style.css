@@ -8,14 +8,10 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #071f55;
-    color: white;
+    background: white;
+    color: #222222;
 }
 
 
@@ -26,17 +22,7 @@ body {
 .hero {
     min-height: 100vh;
 
-    background:
-        linear-gradient(
-            135deg,
-            #061b4f 0%,
-            #0b3b91 55%,
-            #168bd2 100%
-        );
-
-    color: white;
-
-    overflow: hidden;
+    background: white;
 }
 
 
@@ -113,7 +99,7 @@ nav {
 .brand-text span {
     font-size: clamp(13px, 1vw, 18px);
 
-    color: #e2efff;
+    color: #444444;
 
     line-height: 1.3;
 
@@ -139,18 +125,16 @@ nav ul {
 
 
 nav a {
-    color: white;
+    color: #222222;
 
     text-decoration: none;
 
     font-size: clamp(14px, 1vw, 17px);
-
-    transition: opacity 0.2s ease;
 }
 
 
 nav a:hover {
-    opacity: 0.72;
+    text-decoration: underline;
 }
 
 
@@ -197,7 +181,7 @@ nav a:hover {
 /* COURSE ASSIGNMENT LABEL */
 
 .tag {
-    color: #8edcff;
+    color: #0b3b91;
 
     font-size: clamp(13px, 1vw, 17px);
 
@@ -237,7 +221,7 @@ nav a:hover {
 ========================================================= */
 
 .course-details {
-    color: #edf6ff;
+    color: #444444;
 
     font-size: clamp(14px, 1vw, 17px);
 
@@ -253,7 +237,7 @@ nav a:hover {
 
 
 .course-details strong {
-    color: white;
+    color: #222222;
 }
 
 
@@ -262,13 +246,13 @@ nav a:hover {
 ========================================================= */
 
 .student-details {
-    border-left: 4px solid #4cc7ff;
+    border-left: 4px solid #0b3b91;
 
     padding-left: clamp(18px, 1.5vw, 26px);
 
     margin-top: 25px;
 
-    color: #edf7ff;
+    color: #444444;
 
     font-size: clamp(14px, 1vw, 17px);
 
@@ -282,7 +266,7 @@ nav a:hover {
 
 
 .student-details strong {
-    color: white;
+    color: #222222;
 }
 
 
@@ -302,9 +286,9 @@ a.github-btn {
         clamp(12px, 1vw, 15px)
         clamp(22px, 2vw, 32px);
 
-    background: white;
+    background: #0b3b91;
 
-    color: #0b3b91;
+    color: white;
 
     border-radius: 8px;
 
@@ -315,30 +299,21 @@ a.github-btn {
     font-weight: 700;
 
     width: fit-content;
-
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.14);
-
-    transition:
-        transform 0.2s ease,
-        background-color 0.2s ease;
 }
 
 
 a.github-btn:link,
 a.github-btn:visited {
-    color: #0b3b91;
+    color: white;
 
     text-decoration: none;
 }
 
 
 a.github-btn:hover {
-    color: #0b3b91;
+    color: white;
 
-    background: #eaf7ff;
-
-    transform: translateY(-2px);
+    background: #082c6c;
 
     text-decoration: none;
 }
@@ -365,7 +340,7 @@ a.github-btn:hover {
 .projects-heading span {
     display: block;
 
-    color: #8edcff;
+    color: #0b3b91;
 
     font-size: clamp(12px, 0.9vw, 15px);
 
@@ -422,31 +397,15 @@ a.github-btn:hover {
         clamp(28px, 2.2vw, 40px);
 
     border:
-        2px solid rgba(210, 235, 255, 0.62);
+        1px solid #cccccc;
 
-    border-radius: 24px;
+    border-radius: 8px;
 
-    background:
-        rgba(255, 255, 255, 0.18);
-
-    box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.12);
+    background: white;
 
     display: flex;
 
     flex-direction: column;
-
-    transition:
-        transform 0.25s ease,
-        background 0.25s ease;
-}
-
-
-.project-card:hover {
-    transform: translateY(-5px);
-
-    background:
-        rgba(255, 255, 255, 0.22);
 }
 
 
@@ -455,7 +414,7 @@ a.github-btn:hover {
 ========================================================= */
 
 .project-number {
-    color: #81ddff;
+    color: #0b3b91;
 
     font-size: clamp(12px, 0.9vw, 15px);
 
@@ -474,7 +433,7 @@ a.github-btn:hover {
 ========================================================= */
 
 .project-card h3 {
-    color: white;
+    color: #222222;
 
     font-size: clamp(23px, 1.75vw, 31px);
 
@@ -491,7 +450,7 @@ a.github-btn:hover {
 ========================================================= */
 
 .project-card > p {
-    color: #edf6ff;
+    color: #444444;
 
     font-size: clamp(14px, 1vw, 17px);
 
@@ -530,7 +489,7 @@ a.github-btn:hover {
 /* EXPLORE PROJECT */
 
 .project-link {
-    color: #70d4ff;
+    color: #0b3b91;
 
     font-size: clamp(13px, 0.95vw, 16px);
 
@@ -543,16 +502,14 @@ a.github-btn:hover {
 
 
 a.project-link:hover {
-    color: white;
+    text-decoration: underline;
 }
 
 
 /* COMING SOON */
 
 .project-link.disabled {
-    color: #70d4ff;
-
-    opacity: 0.42;
+    color: #666666;
 
     cursor: default;
 }
@@ -561,7 +518,7 @@ a.project-link:hover {
 /* DATASET */
 
 .dataset-link {
-    color: white;
+    color: #0b3b91;
 
     font-size: clamp(13px, 0.95vw, 16px);
 
@@ -576,12 +533,92 @@ a.project-link:hover {
 
 
 .dataset-link:visited {
-    color: white;
+    color: #0b3b91;
 }
 
 
-.dataset-link:hover {
-    color: #8edcff;
+a.dataset-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   PROJECT PAGES (stroke.html)
+========================================================= */
+
+.project-page {
+    align-items: start;
+}
+
+
+.resources {
+    margin-top: 30px;
+
+    padding-left: 20px;
+
+    color: #444444;
+
+    line-height: 1.9;
+}
+
+
+.resources a,
+.project-info a {
+    color: #0b3b91;
+}
+
+
+.project-info {
+    min-width: 0;
+
+    color: #444444;
+
+    line-height: 1.65;
+}
+
+
+.project-info h2 {
+    color: #222222;
+
+    font-size: 22px;
+
+    margin: 32px 0 8px;
+}
+
+
+.project-info h2:first-child {
+    margin-top: 0;
+}
+
+
+.project-info ul {
+    padding-left: 20px;
+}
+
+
+.project-info table {
+    width: 100%;
+
+    margin-bottom: 14px;
+
+    border-collapse: collapse;
+
+    font-size: 15px;
+}
+
+
+.project-info th,
+.project-info td {
+    padding: 8px 6px;
+
+    border-bottom: 1px solid #cccccc;
+
+    text-align: left;
+}
+
+
+.project-info table + p {
+    margin-bottom: 14px;
 }
 
 
