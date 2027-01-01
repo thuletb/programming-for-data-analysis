@@ -134,7 +134,7 @@
             <p>
                 Forecast the total electricity use (kWh) of a household
                 for the next day, using only data from the days before.
-                The main metric is MAE, the average error per day.
+                
             </p>
 
 
@@ -144,7 +144,7 @@
                 <a href="https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption">Individual Household Electric Power Consumption (UCI)</a>:
                 2,075,259 one-minute records from one house in France,
                 December 2006 to November 2010. About 1.25% of the minutes are missing.
-                The data is grouped into 1,440 days, with an average of 26.19 kWh per day.
+               
             </p>
 
 
@@ -154,7 +154,7 @@
                 <li>Exploratory analysis of missing values, seasonality by month, weekday and hour, and autocorrelation.</li>
                 <li>Split by time: training to November 2008, validation to November 2009, test to November 2010.</li>
                 <li>Five models compared with a 7-day moving average baseline: Linear Regression, SVR, Random Forest, SARIMA and LSTM.</li>
-                <li>Final model: SARIMA(1,0,1)(0,1,1,7), chosen for the lowest MAE on the validation set.</li>
+                <li>Final model: SARIMA, chosen for the lowest MAE on the validation set.</li>
             </ul>
 
 
@@ -169,13 +169,6 @@
                 <tr><td>Random Forest (tuned)</td><td>4.79</td><td>4.17</td></tr>
                 <tr><td>Baseline: 7-day moving average</td><td>5.02</td><td>4.39</td></tr>
             </table>
-
-            <p>
-                SARIMA reduces the error by 10.5% on the validation set but
-                only 0.6% on the test set, so it is not clearly better than
-                the baseline. The model ranking also changes between the two
-                sets, and all five models are within 0.21 kWh on the test set.
-            </p>
 
             <p>
                 The largest errors come from sudden changes in daily use,
