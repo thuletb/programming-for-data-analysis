@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Household Energy Forecasting – G10</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="hero">
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav>
+
+        <div class="brand">
+
+            <img
+                src="Images/bk-logo.png"
+                alt="HCMUT Logo"
+            >
+
+            <div class="brand-text">
+
+                <strong>
+                    Ho Chi Minh City University of Technology – VNU-HCM
+                </strong>
+
+                <span>
+                    Faculty of Computer Science and Engineering
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="index.html#projects">Projects</a>
+            </li>
+
+            <li>
+                <a
+                    href="https://github.com/thuletb/programming-for-data-analysis"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <div class="hero-content project-page">
+
+
+        <!-- ========== LEFT SIDE ========== -->
+
+        <div class="hero-text">
+
+            <p class="tag">
+                PROJECT 02 · TIME SERIES
+            </p>
+
+            <h1>
+                Household Energy <br>
+                Consumption <br>
+                Forecasting
+            </h1>
+
+            <div class="student-details">
+
+                <p>
+                    <strong>Group:</strong> G10
+                </p>
+
+                <p>
+                    <strong>Student:</strong>
+                    LE THI BAO THU - 2680021
+                </p>
+
+            </div>
+
+
+            <!-- ===== NOTEBOOK, REPORT, VIDEO ===== -->
+
+            <ul class="resources">
+
+                <li>
+                    <a href="https://github.com/thuletb/programming-for-data-analysis/blob/main/energy.ipynb">Notebook on GitHub</a>
+                </li>
+
+                <li>
+                    <a href="https://colab.research.google.com/github/thuletb/programming-for-data-analysis/blob/main/energy.ipynb">Open in Google Colab</a>
+                </li>
+
+                <!-- When the report is ready, replace the next line with:
+                     <li><a href="energy-report.pdf">PDF report</a></li> -->
+                <li>PDF report (coming soon)</li>
+
+                <!-- When the video is ready, replace the next line with:
+                     <li><a href="YOUTUBE-LINK">Video presentation</a></li> -->
+                <li>Video presentation (coming soon)</li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- ========== RIGHT SIDE ========== -->
+
+        <div class="project-info">
+
+            <h2>Problem</h2>
+
+            <p>
+                Forecast the total electricity use (kWh) of a household
+                for the next day, using only data from the days before.
+                The main metric is MAE, the average error per day.
+            </p>
+
+
+            <h2>Dataset</h2>
+
+            <p>
+                <a href="https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption">Individual Household Electric Power Consumption (UCI)</a>:
+                2,075,259 one-minute records from one house in France,
+                December 2006 to November 2010. About 1.25% of the minutes are missing.
+                The data is grouped into 1,440 days, with an average of 26.19 kWh per day.
+            </p>
+
+
+            <h2>Method</h2>
+
+            <ul>
+                <li>Exploratory analysis of missing values, seasonality by month, weekday and hour, and autocorrelation.</li>
+                <li>Split by time: training to November 2008, validation to November 2009, test to November 2010.</li>
+                <li>Five models compared with a 7-day moving average baseline: Linear Regression, SVR, Random Forest, SARIMA and LSTM.</li>
+                <li>Final model: SARIMA(1,0,1)(0,1,1,7), chosen for the lowest MAE on the validation set.</li>
+            </ul>
+
+
+            <h2>Results</h2>
+
+            <table>
+                <tr><th>Model</th><th>Validation MAE (kWh)</th><th>Test MAE (kWh)</th></tr>
+                <tr><td><strong>SARIMA (final model)</strong></td><td>4.49</td><td>4.36</td></tr>
+                <tr><td>SVR</td><td>4.51</td><td>4.29</td></tr>
+                <tr><td>LSTM</td><td>4.59</td><td>4.16</td></tr>
+                <tr><td>Linear Regression</td><td>4.67</td><td>4.37</td></tr>
+                <tr><td>Random Forest (tuned)</td><td>4.79</td><td>4.17</td></tr>
+                <tr><td>Baseline: 7-day moving average</td><td>5.02</td><td>4.39</td></tr>
+            </table>
+
+            <p>
+                SARIMA reduces the error by 10.5% on the validation set but
+                only 0.6% on the test set, so it is not clearly better than
+                the baseline. The model ranking also changes between the two
+                sets, and all five models are within 0.21 kWh on the test set.
+            </p>
+
+            <p>
+                The largest errors come from sudden changes in daily use,
+                which past consumption alone cannot explain.
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+</body>
+
+</html>
