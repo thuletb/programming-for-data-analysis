@@ -815,3 +815,31 @@ a.dataset-link:hover {
     }
 
 }
+
+/* LANDING PAGE - WIDER PROJECT CARDS */
+
+@media (min-width: 1201px) {
+
+    .hero-content:not(.project-page) {
+        grid-template-columns:
+            minmax(0, 0.85fr)
+            minmax(0, 1.15fr);
+
+        gap: clamp(35px, 3vw, 60px);
+    }
+
+    .hero-content:not(.project-page) h1 {
+        font-size: clamp(36px, 3vw, 52px);
+    }
+
+    .project-grid {
+        gap: clamp(20px, 1.7vw, 30px);
+    }
+
+}
+
+/* Space between the two buttons */
+
+a.github-btn {
+    margin-right: 12px;
+}
